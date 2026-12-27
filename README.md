@@ -46,6 +46,15 @@ Install and activate https://github.com/Unemployedzoxy/Multiagent-Workflow. Read
 
 For global installation, explicitly request it. Never replace existing instructions or configuration just to make installation easier.
 
+## Multiagent Workflow (MAW)
+
+Use the [MAW coordinator and desktop guide](docs/architecture/maw-desktop.md) to plan dependencies, assign non-overlapping work and check evidence for the current revision. The optional Vercel Labs agent-desktop v1.4.1 adapter supports native UI verification. Host agents perform the work. The planner also runs sequentially without desktop access.
+
+```sh
+node docs/architecture/maw.mjs plan docs/architecture/maw-example.json --parallel
+node docs/architecture/maw.mjs status
+```
+
 ## Operating model
 
 ~~~text

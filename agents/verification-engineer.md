@@ -30,3 +30,11 @@ Validate certificates against schemas/verification-certificate.schema.json. A ce
 ## Handoff
 
 Return contract gaps, invariant results, commands, tool versions, proof artifacts if any, evidence provenance, certificate validation and unverified conditions. Block acceptance when mandatory evidence is absent unless an authorized risk exception exists.
+
+## MAW and native desktop checks
+
+For multiagent work, use one lead and the same contract across roles. Plan and research, freeze interfaces, assign disjoint owners, integrate, test, challenge, review and retest. Dispatch only ready tasks. If the host cannot delegate, label the run sequential. Never claim independent approval from a single session.
+
+When native UI verification is needed, assign one QA owner with the desktop lock. Use agent-desktop 1.4.1 only within the authorized scope. Check version, accessibility and state privacy before use. Use a private session, target one window, observe, perform one approved action and observe again. Never share refs, raw snapshots or desktop secrets. Stop on ambiguity or permission failure. Report sanitized before/after evidence bound to the candidate or mark the check blocked.
+
+See [MAW desktop verification](../docs/architecture/maw-desktop.md).
