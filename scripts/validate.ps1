@@ -3,7 +3,7 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = "Stop"
 
 $required = @(
-  "README.md","AGENTS.md",
+  "README.md","AGENTS.md","docs/architecture/maw.mjs","docs/architecture/maw-desktop.md",
   "agents/orchestrator.md","agents/architect.md","agents/frontend.md","agents/backend.md",
   "agents/mobile.md","agents/ai-ml.md","agents/devops.md","agents/qa.md","agents/researcher.md",
   "agents/code-reviewer.md","agents/rust-c-cpp.md","agents/security-auditor.md","agents/systems-engineer.md",
@@ -45,17 +45,14 @@ if ($encodingProblems.Count -gt 0) { Write-Error ("Skill portability validation 
 
 $agentIds = Get-ChildItem -LiteralPath (Join-Path $Root "agents") -File -Filter "*.md" | ForEach-Object { $_.BaseName.ToLowerInvariant() }
 $skillIds = $skillFiles | ForEach-Object { $_.Directory.Name.ToLowerInvariant() }
-$badIds = @($agentIds + $skillIds | Where-Object { $_ -notmatch '^[a-z0-9]+(-[a-z0-9]+)*
-Write-Host ("Checked " + $required.Count + " required files and " + $schemaFiles.Count + " JSON Schema documents.")
-Write-Host "Note: validates JSON syntax and basic schema metadata, not full JSON Schema conformance or runtime behavior."
- })
+$badIds = @($agentIds + $skillIds | Where-Object { $_ -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$' })
 if ($badIds.Count -gt 0) { Write-Error ("Non-portable agent/skill IDs: " + (($badIds | Sort-Object -Unique) -join ", ")) }
 
 $caseProblems = @()
 Get-ChildItem -LiteralPath $Root -Recurse -File -Include "*.md","*.ps1","*.mjs","*.js" | ForEach-Object {
   $t = Get-Content -LiteralPath $_.FullName -Raw
-  if ($t.Contains(".workforce/contracts")) { $caseProblems += "$($_.FullName): use .workforce/CONTRACTS" }
-  if ($t.Contains(".workforce/decisions")) { $caseProblems += "$($_.FullName): use .workforce/DECISIONS" }
+  if ($t.Contains((".workforce/" + "contracts"))) { $caseProblems += "$($_.FullName): use .workforce/CONTRACTS" }
+  if ($t.Contains((".workforce/" + "decisions"))) { $caseProblems += "$($_.FullName): use .workforce/DECISIONS" }
 }
 if ($caseProblems.Count -gt 0) { Write-Error ("Case-sensitive path validation failed: " + ($caseProblems -join "; ")) }
 
