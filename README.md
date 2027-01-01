@@ -55,6 +55,10 @@ node docs/architecture/maw.mjs plan docs/architecture/maw-example.json --paralle
 node docs/architecture/maw.mjs status
 ```
 
+### Video production
+
+From `docs/architecture`, run `node maw.mjs plan video-example.json --parallel` to inspect the [video plan](docs/architecture/video-example.json). It separates asset research, direction, composition, rendering, technical QA and visual review. See the [orchestrator](agents/orchestrator.md) for evidence requirements and HyperFrames guidance.
+
 ## Operating model
 
 ~~~text
